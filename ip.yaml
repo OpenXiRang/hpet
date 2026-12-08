@@ -1,0 +1,56 @@
+name: hpet
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: hpet-xirang-bsv
+  display_name: High Precision Event Timer (HPET)
+  summary: Intel/QEMU HPET with 64-bit main counter, parameterized comparators, one-shot/periodic modes, and W1C GINTR_STA.
+  category: timer
+  subcategories:
+  - hpet
+  ip_family: hpet
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 9
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  timers:
+    type: int
+    default: 3
+    range:
+    - 2
+    - 4
+    desc: Number of HPET comparator channels
+features:
+  legacyRoute:
+    type: bool
+    default: true
+    desc: Support LEG_RT_CNF legacy replacement routing capability bit
+test:
+  extra:
+  - timers: 4
+    legacyRoute: true
+  - timers: 2
+    legacyRoute: false
+emit:
+- kind: bsv
+  package: Hpet
+  module: mkHpet
+  config_type: HpetCfg
+  interface: HpetIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

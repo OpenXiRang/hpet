@@ -1,0 +1,54 @@
+ip: hpet
+contract: { aw: 9, dw: 32 }
+base: 0xFED00000
+size: 0x200
+params: [timers]
+regs:
+  - name: gcap_lo
+    offset: 0x000
+    desc: General capabilities ID low
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: gcap_hi
+    offset: 0x004
+    desc: Counter clock period in femtoseconds
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: gen_conf
+    offset: 0x010
+    desc: General configuration (bit0 ENABLE_CNF, bit1 LEG_RT_CNF)
+    fields:
+      - { name: enable, bits: "0:0", sw: rw, hw: r, reset: 0 }
+      - { name: leg_rt, bits: "1:1", sw: rw, hw: r, reset: 0 }
+  - name: gintr_sta
+    offset: 0x020
+    desc: General interrupt status (W1C)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, onwrite: woclr, hwset: true, reset: 0 }]
+  - name: main_cnt_lo
+    offset: 0x0F0
+    desc: 64-bit main counter bits 31:0
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: main_cnt_hi
+    offset: 0x0F4
+    desc: 64-bit main counter bits 63:32
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: tn_conf
+    offset: 0x100
+    array: { count: timers, stride: 0x20 }
+    desc: Timer N config (bit2 INT_ENB_CNF, bit3 TYPE_CNF periodic, bit6 VAL_SET_CNF)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: tn_comp
+    offset: 0x108
+    array: { count: timers, stride: 0x20 }
+    desc: Timer N comparator target low 32 bits
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: arch_id
+    offset: 0x1F4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0x1F8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0x1FC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
